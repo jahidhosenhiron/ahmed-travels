@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ahmed Travels Ltd | Flights, Umrah and Money Transfer in London</title>
+<meta name="description" content="Ahmed Travels Ltd, a trusted London travel agency since 2019. Flights, Umrah packages, visas, passport services and worldwide money transfer.">
+<style>
+/* ===== CONFIG: brand colours and exchange rates (edit here) ===== */
+:root{
+  --navy:#0a2a80;
+  --blue:#0aa5e6;
+  --blue-dark:#0784bd;
+  --ink:#1d2433;
+  --muted:#5b6475;
+  --bg:#f4f9fc;
+  --line:#dce6ef;
+  --gold:#c9a24b;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(10,42,128,.08);
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1624;--ink:#e8edf5;--muted:#a7b1c2;--line:#253149}
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:Montserrat,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin-inline:auto}
+section{padding:88px 0}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-dark);margin-bottom:.6rem}
+h1,h2,h3{line-height:1.2;font-weight:800;color:var(--navy)}
+h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin-bottom:1rem}
+.lead{color:var(--muted);max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;border:2px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(10,165,230,.35)}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* ===== Top bar ===== */
+.topbar{background:var(--navy);color:#dce8ff;font-size:.88rem}
+.topbar .container{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:.55rem 0}
+.topbar a:hover{color:#fff}
+
+/* ===== Header ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--blue);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:.65rem;color:#fff;font-weight:800;font-size:1.05rem;line-height:1.1}
+.logo-mark{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:1rem;position:relative;overflow:hidden}
+.logo-mark::after{content:"";position:absolute;width:26px;height:4px;background:var(--blue);transform:rotate(-20deg);right:-6px;top:10px;border-radius:4px}
+.menu{display:flex;gap:2rem;list-style:none}
+.menu a{color:#fff;font-weight:600;position:relative;padding:.25rem 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:3px;border-radius:3px;background:var(--navy);transition:width .25s}
+.menu a:hover::after,.menu a.active::after{width:100%}
+.nav-cta{display:flex;align-items:center;gap:1rem}
+.rate-chip{background:#fff;color:var(--navy);padding:.45rem .9rem;border-radius:10px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer;line-height:1}
+
+/* ===== Hero ===== */
+.hero{position:relative;color:#fff;min-height:620px;display:flex;align-items:center;background:
+  linear-gradient(120deg,rgba(10,42,128,.92) 0%,rgba(10,120,200,.78) 55%,rgba(10,165,230,.55) 100%),
+  radial-gradient(circle at 80% 20%,rgba(201,162,75,.35),transparent 40%),
+  #0a2a80;overflow:hidden;padding:110px 0}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 15% 85%,rgba(255,255,255,.10) 0 2px,transparent 3px) 0 0/60px 60px;opacity:.5}
+.hero-inner{position:relative;max-width:720px}
+.hero .eyebrow{color:#bfe9ff}
+.hero h1{color:#fff;font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:1.2rem}
+.hero p{font-size:1.1rem;color:#e5f1ff;max-width:580px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.trust{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:2.6rem;font-size:.9rem;color:#d6ebff}
+.trust span::before{content:"✔ ";color:var(--gold);font-weight:800}
+.hero-card{position:absolute;right:0;bottom:-10px;width:300px;background:#fff;color:var(--ink);border-radius:var(--radius);padding:1.4rem;box-shadow:0 20px 50px rgba(0,0,0,.25);display:none}
+@media (min-width:1100px){.hero-card{display:block}}
+.hero-card h3{font-size:1rem;margin-bottom:.6rem}
+.hero-card ul{list-style:none;font-size:.9rem}
+.hero-card li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.hero-card li:last-child{border:0}
+.hero-card b{color:var(--blue-dark)}
+
+/* ===== Rates / calculator ===== */
+.rates{margin-top:-60px;position:relative;z-index:5}
+.calc{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);padding:2.2rem;display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center}
+@media (max-width:820px){.calc{grid-template-columns:1fr}}
+.calc h2{font-size:1.6rem;margin-bottom:.4rem}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:.5rem 1rem;font-weight:700;cursor:pointer;color:var(--navy);font-family:inherit;font-size:.9rem;transition:.2s}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.calc-form{display:grid;gap:1rem}
+label{font-size:.85rem;font-weight:700;color:var(--navy);display:block;margin-bottom:.35rem}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,165,230,.15)}
+.result{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;border-radius:14px;padding:1.2rem 1.4rem}
+.result small{opacity:.85}
+.result strong{display:block;font-size:2rem;margin-top:.2rem}
+.rate-note{font-size:.8rem;color:var(--muted);margin-top:.6rem}
+
+/* ===== Services ===== */
+.services{background:var(--bg)}
+.section-head{text-align:center;margin:0 auto 3rem;max-width:620px}
+.section-head .lead{margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2rem 1.5rem;text-align:left;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden;cursor:pointer}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--blue)}
+.icon{width:52px;height:52px;border-radius:14px;background:#eaf6fd;color:var(--blue-dark);display:grid;place-items:center;margin-bottom:1.2rem;flex-shrink:0}
+.icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.08rem;margin-bottom:.4rem}
+.card p{font-size:.9rem;color:var(--muted)}
+.card .more{display:inline-block;margin-top:.9rem;font-weight:700;font-size:.85rem;color:var(--blue-dark)}
+
+/* ===== About ===== */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:2.5rem}}
+.about p{color:var(--muted);margin-bottom:1rem}
+.visual{position:relative;border-radius:24px;background:linear-gradient(160deg,var(--blue),var(--navy));min-height:380px;color:#fff;padding:2.2rem;overflow:hidden;box-shadow:var(--shadow)}
+.visual::after{content:"✈";position:absolute;right:-30px;bottom:-40px;font-size:14rem;opacity:.13;transform:rotate(-15deg)}
+.visual .big{font-size:2.4rem;font-weight:900;line-height:1.1}
+.visual .addr{margin-top:.6rem;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem;position:relative;z-index:1}
+.stat{background:rgba(255,255,255,.14);border-radius:14px;padding:1rem;backdrop-filter:blur(4px)}
+.stat b{font-size:1.6rem;display:block}
+.stat span{font-size:.8rem;opacity:.9}
+.checks{list-style:none;margin:1.4rem 0 .5rem}
+.checks li{padding:.35rem 0 .35rem 1.8rem;position:relative;color:var(--ink);font-weight:600}
+.checks li::before{content:"";position:absolute;left:0;top:.6rem;width:18px;height:18px;border-radius:50%;background:var(--blue);box-shadow:inset 0 0 0 4px #fff}
+
+/* ===== Partners ===== */
+.partners{padding:56px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.partners p{text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:1.6rem}
+.logos{display:flex;justify-content:center;gap:1.2rem 2.4rem;flex-wrap:wrap}
+.logos span{font-weight:900;font-size:1.25rem;color:#8a94a6;padding:.8rem 1.4rem;border-radius:12px;border:1px dashed var(--line);transition:.25s}
+.logos span:hover{color:var(--navy);border-color:var(--blue)}
+
+/* ===== Enquiry ===== */
+.enquiry{display:grid;grid-template-columns:1fr 1.2fr;gap:3.5rem;align-items:start}
+@media (max-width:860px){.enquiry{grid-template-columns:1fr}}
+.info-item{display:flex;gap:1rem;margin-bottom:1.4rem}
+.info-item .icon{margin:0;width:50px;height:50px;font-size:1.3rem;flex-shrink:0}
+.info-item b{display:block;color:var(--navy)}
+.info-item a,.info-item span{color:var(--muted)}
+.info-item a:hover{color:var(--blue-dark)}
+form.enq{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2rem;box-shadow:var(--shadow);display:grid;gap:1rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+.success{display:none;background:#e7f8ef;color:#136b3e;border-radius:10px;padding:.9rem 1rem;font-weight:600}
+.success.show{display:block}
+
+/* ===== Footer ===== */
+footer{background:#0b1a3d;color:#c9d4ea;padding:70px 0 0}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:3rem}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr;gap:2rem}}
+footer h4{color:#fff;margin-bottom:1rem;font-size:1.05rem}
+footer ul{list-style:none}
+footer li{margin-bottom:.55rem;font-size:.92rem}
+footer a:hover{color:#fff}
+.legal{margin-top:50px;border-top:1px solid rgba(255,255,255,.1);padding:1.4rem 0;text-align:center;font-size:.85rem}
+.legal b{color:var(--gold)}
+
+/* ===== Floating buttons ===== */
+.float{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.fab{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.4rem;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .2s;border:0;cursor:pointer}
+.fab:hover{transform:scale(1.08)}
+.fab-call{background:var(--blue)}
+.fab-top{background:var(--navy);opacity:0;pointer-events:none;transition:opacity .3s,transform .2s}
+.fab-top.show{opacity:1;pointer-events:auto}
+
+/* ===== Reveal animation ===== */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Mobile nav ===== */
+@media (max-width:920px){
+  .burger{display:block}
+  .menu{position:fixed;top:calc(74px + env(safe-area-inset-top,0px));left:0;right:0;flex-direction:column;gap:0;background:var(--blue);padding:.5rem 0;transform:translateY(-120%);transition:transform .3s;box-shadow:0 12px 24px rgba(0,0,0,.15);z-index:-1}
+  .menu.open{transform:none}
+  .menu a{display:block;padding:1rem 5%}
+  .menu a::after{display:none}
+  .rate-chip{display:none}
+  .hero{min-height:auto;padding:90px 0 120px}
+}
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="container">
+    <a href="mailto:ahmedtravelsltd@gmail.com">ahmedtravelsltd@gmail.com</a>
+    <a href="tel:07432685714">07432 685 714</a>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo" aria-label="Ahmed Travels home">
+      <span class="logo-mark">AT</span>
+      <span>Ahmed<br>Travels</span>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#rates">Rates</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <span class="rate-chip">£1 = <span id="headerRate">--</span> BDT</span>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <span class="eyebrow">London · Since 2019</span>
+    <h1>Flights, Umrah and money transfers, done right.</h1>
+    <p>Competitive fares, trusted advice and secure transfers from our Whitechapel office. Speak to a real person today.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Get a free quote</a>
+      <a href="tel:02034885191" class="btn btn-ghost">Call 020 3488 5191</a>
+    </div>
+    <div class="trust">
+      <span>Established 2019</span>
+      <span>Based in London E1</span>
+      <span>Bangladesh, India &amp; Pakistan rates</span>
+    </div>
+  </div>
+  <div class="hero-card" aria-hidden="true">
+    <h3>Popular right now</h3>
+    <ul>
+      <li>Umrah Package <b>Enquire</b></li>
+      <li>Money Transfer <b>Same day</b></li>
+      <li>Schengen Visa <b>Guided</b></li>
+      <li>Air Tickets <b>Best fares</b></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Rates + calculator -->
+<div class="container rates" id="rates">
+  <div class="calc reveal">
+    <div>
+      <span class="eyebrow">Live exchange rates</span>
+      <h2>Send money home</h2>
+      <p class="lead">Choose a currency and enter an amount in pounds to see what your family will receive.</p>
+      <div class="chips" role="group" aria-label="Choose currency">
+        <button class="chip" data-cur="BDT" aria-pressed="true">Bangladeshi Taka</button>
+        <button class="chip" data-cur="INR" aria-pressed="false">Indian Rupee</button>
+        <button class="chip" data-cur="PKR" aria-pressed="false">Pakistani Rupee</button>
+      </div>
+    </div>
+    <div class="calc-form">
+      <div>
+        <label for="amount">Amount in GBP (£)</label>
+        <input id="amount" type="number" min="0" step="1" value="100" inputmode="decimal">
+      </div>
+      <div class="result" aria-live="polite">
+        <small>They will receive approximately</small>
+        <strong id="converted">--</strong>
+      </div>
+      <p class="rate-note" id="rateNote"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2>Our services</h2>
+      <p class="lead">Flights, visas, passports and money transfers, all in one place, handled by people who know the process.</p>
+    </div>
+    <div class="grid">
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.2.6-.6.5-1.1z"/></svg></div><h3>Air Ticket Worldwide</h3><p>Competitive fares to Dhaka, Sylhet, Delhi, Karachi and beyond.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><h3>Umrah Package</h3><p>Hotels, flights and transport planned around your comfort and budget.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="11" r="3.5"/><path d="M8.5 11h7M12 7.5c-1.5 1.5-1.5 5.5 0 7M12 7.5c1.5 1.5 1.5 5.5 0 7"/></svg></div><h3>New Passport</h3><p>Application support and guidance from start to finish.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Travel Package</h3><p>Tailored holidays and group trips with careful planning.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13l-3-3M21 16H8l3 3"/></svg></div><h3>Money Transfer</h3><p>Send money worldwide quickly, with clear rates and no hidden surprises.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg></div><h3>Renew Passport</h3><p>Renewals processed smoothly, with reminders before expiry.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.5 8-8 9-4.5-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Schengen Visa</h3><p>Expert support with applications, forms and appointment booking.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><h3>Umrah Visa</h3><p>Fast, accurate visa processing for pilgrims and families.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>Lost Passport</h3><p>Urgent help and a clear plan to get you travelling again.</p><span class="more">Enquire →</span></article>
+      <article class="card reveal"><div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg></div><h3>No Visa Required</h3><p>Check which destinations you can visit without a visa before you book.</p><span class="more">Enquire →</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container about">
+    <div class="reveal">
+      <span class="eyebrow">About us</span>
+      <h2>London’s friendly travel partner since 2019</h2>
+      <p>Welcome to Ahmed Travels. Established in 2019, we are a well recognised organisation based in Whitechapel, London, providing flights, Umrah packages, visas, passport services and worldwide money transfer.</p>
+      <p>We started with a simple goal: build long-lasting, mutually beneficial relationships with our clients. Every booking is handled personally, with transparent pricing and clear advice at every step.</p>
+      <ul class="checks">
+        <li>Competitive fares and transparent pricing</li>
+        <li>Personal, one-to-one support</li>
+        <li>Experience with Bangladesh, India and Pakistan routes</li>
+      </ul>
+    </div>
+    <div class="visual reveal">
+      <div class="big">AHMED<br>TRAVELS</div>
+      <div class="addr">241a Whitechapel Road, London E1 1DB</div>
+      <div class="stats">
+        <div class="stat"><b>2019</b><span>Established</span></div>
+        <div class="stat"><b>10+</b><span>Services</span></div>
+        <div class="stat"><b>Global</b><span>Reach</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<div class="partners">
+  <div class="container">
+    <p>Airlines and routes we work with</p>
+    <div class="logos">
+      <span>British Airways</span>
+      <span>Emirates</span>
+      <span>Saudia</span>
+    </div>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container enquiry">
+    <div class="reveal">
+      <span class="eyebrow">Get in touch</span>
+      <h2>Let’s plan your next journey</h2>
+      <p class="lead" style="margin-bottom:2rem">Tell us what you need and we will get back to you with a personal quote.</p>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div><b>Visit us</b><span>241a Whitechapel Road, London E1 1DB</span></div>
+      </div>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+        <div><b>Call us</b><a href="tel:02034885191">020 3488 5191</a></div>
+      </div>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <div><b>Mobile</b><a href="tel:07432685714">07432 685 714</a></div>
+      </div>
+      <div class="info-item">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
+        <div><b>Email</b><a href="mailto:ahmedtravelsltd@gmail.com">ahmedtravelsltd@gmail.com</a></div>
+      </div>
+    </div>
+
+    <form class="enq reveal" id="enquiry" novalidate>
+      <div class="row">
+        <div><label for="name">Full name</label><input id="name" required autocomplete="name"></div>
+        <div><label for="phone">Phone</label><input id="phone" type="tel" required autocomplete="tel"></div>
+      </div>
+      <div><label for="email">Email</label><input id="email" type="email" required autocomplete="email"></div>
+      <div>
+        <label for="service">Service needed</label>
+        <select id="service">
+          <option>Air Ticket Worldwide</option>
+          <option>Umrah Package</option>
+          <option>Travel Package</option>
+          <option>New or Renew Passport</option>
+          <option>Lost Passport</option>
+          <option>Schengen or Umrah Visa</option>
+          <option>Money Transfer</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div><label for="msg">Message</label><textarea id="msg" rows="4" placeholder="Destination, travel dates, number of travellers..."></textarea></div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Request my free quote</button>
+      <div class="success" id="success" role="status">Thank you! We have received your enquiry and will contact you shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container foot-grid">
+    <div>
+      <h4>Ahmed Travels Ltd</h4>
+      <p>Established 2019. A trusted travel and money transfer partner in the heart of London.</p>
+    </div>
+    <div>
+      <h4>Quick links</h4>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#rates">Exchange rates</a></li>
+        <li><a href="#about">About us</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Find us</h4>
+      <ul>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Ahmed+Travels+241a+Whitechapel+Road+London" target="_blank" rel="noopener">241a Whitechapel Road, London E1 1DB</a></li>
+        <li><a href="mailto:ahmedtravelsltd@gmail.com">ahmedtravelsltd@gmail.com</a></li>
+        <li><a href="tel:02034885191">020 3488 5191</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">© <span id="year"></span> Ahmed Travels Ltd. All Rights Reserved.</div>
+</footer>
+
+<!-- Floating buttons -->
+<div class="float">
+  <button class="fab fab-top" id="toTop" aria-label="Back to top">↑</button>
+  <a class="fab fab-call" href="tel:02034885191" aria-label="Call Ahmed Travels"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<script>
+/* ===== CONFIG: update these exchange rates regularly (1 GBP = x currency) ===== */
+const RATES = {
+  BDT:{rate:150.00, name:"Bangladeshi Taka", symbol:"৳"},
+  INR:{rate:110.00, name:"Indian Rupee",     symbol:"₹"},
+  PKR:{rate:350.00, name:"Pakistani Rupee",  symbol:"₨"}
+};
+const RATE_DATE = "Update this date when you change the rates";
+
+(function(){
+  let cur = "BDT";
+  const amount = document.getElementById("amount");
+  const out = document.getElementById("converted");
+  const note = document.getElementById("rateNote");
+  const headerRate = document.getElementById("headerRate");
+
+  function fmt(n){ return n.toLocaleString("en-GB",{maximumFractionDigits:0}); }
+
+  function render(){
+    const r = RATES[cur];
+    const val = parseFloat(amount.value) || 0;
+    out.textContent = r.symbol + " " + fmt(val * r.rate);
+    note.textContent = "1 GBP = " + r.rate + " " + cur + " · " + RATE_DATE + ". Rates are indicative.";
+    headerRate.textContent = RATES.BDT.rate.toFixed(2).replace(/\.00$/, "");
+  }
+
+  document.querySelectorAll(".chip").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      cur = btn.dataset.cur;
+      document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed", b===btn));
+      render();
+    });
+  });
+  amount.addEventListener("input", render);
+  render();
+})();
+
+/* Mobile menu */
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+burger.addEventListener("click",()=>{
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+  burger.textContent = open ? "✕" : "☰";
+});
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+  menu.classList.remove("open"); burger.textContent="☰"; burger.setAttribute("aria-expanded","false");
+}));
+
+/* Highlight active section in nav */
+const links = [...menu.querySelectorAll("a")];
+const sections = links.map(a=>document.querySelector(a.getAttribute("href")));
+const spy = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.toggle("active", l.getAttribute("href")==="#"+e.target.id));
+    }
+  });
+},{rootMargin:"-45% 0px -50% 0px"});
+sections.forEach(s=>s && spy.observe(s));
+
+/* Scroll reveal */
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach((el,i)=>{ el.style.transitionDelay = (i%4)*60+"ms"; io.observe(el); });
+
+/* Back to top */
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll",()=>toTop.classList.toggle("show", window.scrollY>600),{passive:true});
+toTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+/* Service cards jump to the enquiry form */
+document.querySelectorAll(".card").forEach(card=>{
+  card.addEventListener("click",()=>{
+    const title = card.querySelector("h3").textContent;
+    const sel = document.getElementById("service");
+    const match = [...sel.options].find(o=>title.toLowerCase().includes(o.text.split(" ")[0].toLowerCase()));
+    if(match) sel.value = match.value;
+    document.getElementById("contact").scrollIntoView({behavior:"smooth"});
+    document.getElementById("name").focus({preventScroll:true});
+  });
+});
+
+/* Enquiry form (no backend: validates and shows confirmation) */
+const form = document.getElementById("enquiry");
+form.addEventListener("submit",e=>{
+  e.preventDefault();
+  let ok = true;
+  ["name","phone","email"].forEach(id=>{
+    const el = document.getElementById(id);
+    const valid = el.value.trim() !== "" && (id!=="email" || /^\S+@\S+\.\S+$/.test(el.value));
+    el.style.borderColor = valid ? "" : "#d64545";
+    if(!valid) ok = false;
+  });
+  if(!ok){ document.getElementById("name").focus(); return; }
+  document.getElementById("success").classList.add("show");
+  form.reset();
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
